@@ -1,0 +1,56 @@
+<header class="flex justify-end p-4">
+  <span class="flex items-center space-x-3">
+    <img src="assets/images/grey bell.png" alt="Alerts" class="w-7 h-7" />
+    <img src="assets/images/grey moon.png" alt="Moon" class="w-7 h-7" />
+  </span>
+</header>
+
+<div class="flex justify-start items-center mb-4 px-4">
+  <div class="flex">
+    <div class="flex items-center border-2 border-gray-400 rounded-l px-2 py-2 bg-white h-10">
+      <svg class="w-5 h-5 text-gray-500 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input
+        matInput
+        type="text"
+        placeholder="Search data..."
+        [(ngModel)]="searchValue"
+        (keyup)="applyFilter(searchValue)"
+        class="outline-none border-none bg-transparent flex-1 h-full"
+      />
+    </div>
+    <button
+      mat-raised-button
+      class="bg-[#9DC209] !bg-[#9DC209] text-white px-4 py-2 rounded-r-none h-10"
+      (click)="applyFilter(searchValue)"
+    >
+      Search
+    </button>
+  </div>
+</div>
+
+<div class="border-2 border-gray-400 rounded p-4 bg-white w-full mb-4">
+  <table mat-table [dataSource]="dataSource" class="w-full">
+      <ng-container matColumnDef="title">
+          <mat-header-cell *matHeaderCellDef>Title</mat-header-cell>
+          <mat-cell *matCellDef="let element">{{element.title}}</mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+  </table>
+  <mat-paginator [length]="200" [pageSizeOptions]="[10, 50, 100]" aria-label="Select page"></mat-paginator>
+</div>
+
+<footer class="flex flex-row justify-between items-center w-full mt-8 px-8 p-4">
+  <div *ngFor="let img of imageFiles; let i = index" class="flex flex-col items-center">
+    <img [src]="'assets/images/' + img"
+         [alt]="img"
+         class="w-5 h-5 rounded shadow" />
+    <div
+      class="rounded-full h-4 min-w-[80px] mt-1 mx-auto"
+      [ngClass]="i === 0 ? 'bg-[#D0F0C0]' : 'bg-gray-300'"
+    ></div>
+  </div>
+</footer>
